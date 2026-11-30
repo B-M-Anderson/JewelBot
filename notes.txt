@@ -2,6 +2,19 @@ Resources and notes for returning to
 
 ##notes
 
+#bitwise operations
+a & b : on where both are on
+a | b : on where neither are on
+~a : flip every bit
+b & ~a : b with a's squares removed
+
+a<<n : add n to every bit's num
+count_ones(a) : count number of bits on
+trailing_zeros : number of lowest on bit
+leading_zeros : number of highest on bit
+
+shifts happen before &, and | ops
+
 #main
 - all performance critical code in functions
 - type all global variables
@@ -14,18 +27,7 @@ https://chessprogramming.org/Square_Mapping_Considerations
 https://chessprogramming.org/Bitboards
 - full empty and specific square usefule for checks 
 !! https://chessprogramming.org/General_Setwise_Operations
+- shifts: https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/
 
 ##valuable commands
 - @code_warntype f(args...) find type instabilities
-
-
-##links to resources
-
-#performance tips
-https://docs.julialang.org/en/v1/manual/performance-tips/
-
-#types
-https://docs.julialang.org/en/v1/manual/types/
-
-#integers and floating-point nums
-https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/
