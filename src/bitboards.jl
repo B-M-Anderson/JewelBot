@@ -15,6 +15,12 @@ shift_west(b::UInt64) = (b & ~File_A) >> 1
 shift_south(b::UInt64) = b >> 8
 shift_north(b::UInt64) = b << 8
 
+#diagonal shifts
+shift_ne(b::UInt64) = shift_north(shift_east(b))
+shift_nw(b::UInt64) = shift_north(shift_west(b))
+shift_se(b::UInt64) = shift_south(shift_east(b))
+shift_sw(b::UInt64) = shift_south(shift_west(b))
+
 #create a uint64 bitboard with only one square in question occupied
 specific_sq(sq::Square) = UInt64(1) <<sq.index
 
