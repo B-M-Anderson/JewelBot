@@ -3,31 +3,41 @@ Resources and notes for returning to
 ##notes
 
 #bitwise operations
-a & b : on where both are on
-a | b : on where neither are on
-~a : flip every bit
-b & ~a : b with a's squares removed
+    a & b : on where both are on
+    a | b : on where neither are on
+    ~a : flip every bit
+    b & ~a : b with a's squares removed
 
-a<<n : add n to every bit's num
-count_ones(a) : count number of bits on
-trailing_zeros : number of lowest on bit
-leading_zeros : number of highest on bit
+    a<<n : add n to every bit's num
+    count_ones(a) : count number of bits on
+    trailing_zeros : number of lowest on bit
+    leading_zeros : number of highest on bit
 
-shifts happen before &, and | ops
+    shifts happen before &, and | ops
+
+#attack tables
+
+    #leapers
+        precompute tables for all leaper positions and potential attacks OR compute once and store
+        https://www.youtube.com/watch?v=Pq98mQTTwWY -didnt actually use for pawns
+        ok i actually ended up being super lazy and just writing verbose comprehensions in eavh variable declaration
+
+    #sliders
 
 #main
-- all performance critical code in functions
-- type all global variables
+    - all performance critical code in functions
+    - type all global variables
+    - even when using various tutorials, use the tools i built if possible before adding more machinery
 
 #bitboards 
-- using for speed, steep curve high payoff
-- 64 bit unsigned integer
-- square mapping LERF: a1 bit 0, b1 bit 1, etc
-https://chessprogramming.org/Square_Mapping_Considerations
-https://chessprogramming.org/Bitboards
-- full empty and specific square usefule for checks 
-!! https://chessprogramming.org/General_Setwise_Operations
-- shifts: https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/
+    - using for speed, steep curve high payoff
+    - 64 bit unsigned integer
+    - square mapping LERF: a1 bit 0, b1 bit 1, etc
+        https://chessprogramming.org/Square_Mapping_Considerations
+        https://chessprogramming.org/Bitboards
+    - full empty and specific square usefule for checks 
+    !! https://chessprogramming.org/General_Setwise_Operations
+    - shifts: https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/
 
 ##valuable commands
-- @code_warntype f(args...) find type instabilities
+    - @code_warntype f(args...) find type instabilities
