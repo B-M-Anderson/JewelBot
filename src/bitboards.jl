@@ -21,6 +21,8 @@ shift_nw(b::UInt64) = shift_n(shift_w(b))
 shift_se(b::UInt64) = shift_s(shift_e(b))
 shift_sw(b::UInt64) = shift_s(shift_w(b))
 
+const shifts = (shift_n, shift_e, shift_s, shift_w, shift_ne, shift_nw, shift_se, shift_sw)
+
 #create a uint64 bitboard with only one square in question occupied
 specific_sq(sq::Square) = UInt64(1) <<sq.index
 

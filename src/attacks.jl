@@ -88,3 +88,52 @@ function bishop_attacks(sq, occ)
     end
     return attack_out
 end
+
+
+#looping attack bitmap Functions
+#const shifts = (shift_n, shift_e, shift_s, shift_w, shift_ne, shift_nw, shift_se, shift_sw)
+
+#rook 1234
+function dumb_rook_attack(occ, sq)
+    attack_out = UInt64(0)
+    for d in 1:4
+    current = shifts[d](specific_sq(sq))
+
+    while (occ | current) != occ
+        attack_out |= current
+        current = shifts[d](current)
+    end
+    attack_out |= current
+end
+    return attack_out
+end
+
+#bishop 5678
+function dumb_bishop_attack(occ, sq)
+    attack_out = UInt64(0)
+    for d in 5:8
+    current = shifts[d](specific_sq(sq))
+
+    while (occ | current) != occ
+        attack_out |= current
+        current = shifts[d](current)
+    end
+    attack_out |= current
+end
+    return attack_out
+end
+
+#queen 12345678
+function dumb_queen_attack(occ, sq)
+    attack_out = UInt64(0)
+    for d in 1:8
+    current = shifts[d](specific_sq(sq))
+
+    while (occ | current) != occ
+        attack_out |= current
+        current = shifts[d](current)
+    end
+    attack_out |= current
+end
+    return attack_out
+end

@@ -68,3 +68,18 @@ end
     @test count_ones(bishop_attacks(d4, occ)) == 10
     @test count_ones(queen_attacks(d4, occ)) == 19
 end
+
+@testset "truSlide vs dumbRef" begin
+    rook_bad = 0
+    bishop_bad = 0
+    queen_bad = 0
+
+    for _ in 1:100_000
+        sq = Square(rand(0:63))
+        occ = rand(UInt64) & rand(UInt64)
+
+        rook_bad += rook_attacks(sq, occ) != dumb_rook_attack(occ, sq)
+        bishop_bad += bishop_attacks(sq, occ) != dumb_bishop_attack(occ, sq)
+        queen_bad += queen_attacks(sq, occ) != dumb_queen_attack(occ, sq)
+    end
+end

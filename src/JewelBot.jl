@@ -4,7 +4,9 @@ export  Square, file_of, rank_of, sqffr,
     specific_sq, is_occupied, sq_with, show_board,
     ray_from, getPosRayAtk, getNegRayAtk,
     WHITE_PAWN_ATTACKS, BLACK_PAWN_ATTACKS, KING_ATTACKS, KNIGHT_ATTACKS,
-    ATK_N, ATK_E, ATK_NE, ATK_NW, ATK_S, ATK_W, ATK_SE, ATK_SW, rook_attacks, bishop_attacks, queen_attacks
+    ATK_N, ATK_E, ATK_NE, ATK_NW, ATK_S, ATK_W, ATK_SE, ATK_SW, rook_attacks, 
+    bishop_attacks, queen_attacks, dumb_queen_attack, dumb_rook_attack, dumb_bishop_attack
+    
     include("types.jl")
     include("bitboards.jl")
     include("attacks.jl")
