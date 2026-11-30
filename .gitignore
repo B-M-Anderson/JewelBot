@@ -1,0 +1,5 @@
+
+Manifest.toml
+
+#~20gb training matches and evals lichess
+data/

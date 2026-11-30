@@ -1,0 +1,10 @@
+name = "JewelBot"
+uuid = "b39fef14-9895-4283-8614-a3a274e9b1cf"
+version = "0.1.0"
+authors = ["Bennett Anderson <bennetta32.30@gmail.com>"]
+
+[deps]
+Revise = "295af30f-e4ad-537b-8983-00126c2a3abe"
+
+[compat]
+Revise = "3.18.0"
