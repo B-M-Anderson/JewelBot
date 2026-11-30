@@ -1,4 +1,5 @@
     # Precalculated
+
 #pawn attacks table [side] [square]
 const WHITE_PAWN_ATTACKS = [shift_ne(specific_sq(Square(n))) | shift_nw(specific_sq(Square(n))) for n in 0:63]
 const BLACK_PAWN_ATTACKS = [shift_se(specific_sq(Square(n))) | shift_sw(specific_sq(Square(n))) for n in 0:63]
@@ -36,6 +37,7 @@ const sentinalPos = specific_sq(Square(63))
 const sentinalNeg = specific_sq(Square(0))
 
     #Active Functions
+
 #Positive ray attack selection and remove post-blocker squares
     function getPosRayAtk(occ, ATK_X, sq::Square)
         #look up pre-calculated empty board ray
@@ -55,4 +57,34 @@ end
         blocker = occ & attack
         n = 63 - leading_zeros(blocker | sentinalNeg)
     return xor(attack, ATK_X[n + 1])
+end
+
+#piece specific attack ray Functions
+const ATKs = (ATK_N, ATK_NE, ATK_E, ATK_NW, ATK_S, ATK_SE, ATK_W, ATK_SW)
+
+#queen
+function queen_attacks(sq, occ)
+    attack_out = UInt64(0)
+    for n in 1:4
+    attack_out |= getPosRayAtk(occ,ATKs[n],sq) | getNegRayAtk(occ,ATKs[n+4],sq)
+    end
+    return attack_out
+end
+
+#rook 
+function rook_attacks(sq, occ)
+    attack_out = UInt64(0)
+    for n in 1:2
+    attack_out |= getPosRayAtk(occ,ATKs[2n-1],sq) | getNegRayAtk(occ,ATKs[2n+3],sq)
+    end
+    return attack_out
+end
+
+#bishop
+function bishop_attacks(sq, occ)
+    attack_out = UInt64(0)
+    for n in 1:2
+    attack_out |= getPosRayAtk(occ,ATKs[2n],sq) | getNegRayAtk(occ,ATKs[2n+4],sq)
+    end
+    return attack_out
 end

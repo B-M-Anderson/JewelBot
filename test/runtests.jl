@@ -29,7 +29,7 @@ end
 end
 
 #simple test set to evaluate tables
-@testset "attacks" begin
+@testset "simpleAttacks" begin
     #knight attacks corner b1 center
     @test count_ones(JewelBot.KNIGHT_ATTACKS[1]) == 2 #a1
     @test count_ones(JewelBot.KNIGHT_ATTACKS[2]) == 3 #b1
@@ -47,4 +47,24 @@ end
     @test count_ones(JewelBot.BLACK_PAWN_ATTACKS[1]) == 0   # h4
     @test count_ones(JewelBot.BLACK_PAWN_ATTACKS[37]) == 2   # e5
     @test count_ones(JewelBot.BLACK_PAWN_ATTACKS[9]) == 1
+end
+
+@testset "sliders" begin
+    empty = UInt64(0)
+    d4 = Square(27)
+
+    #empty board
+    @test all(n -> count_ones(rook_attacks(Square(n), empty)) == 14, 0:63)
+    @test count_ones(bishop_attacks(Square(0), empty)) == 7
+    @test count_ones(bishop_attacks(d4, empty)) == 13
+    @test count_ones(queen_attacks(d4, empty)) == 27
+
+    #blockers on d6, f4, d2, f6, b2
+    occ = empty
+    for i in (43, 29, 11, 45, 9)
+        occ |= specific_sq(Square(i))
+    end
+    @test count_ones(rook_attacks(d4, occ)) == 9
+    @test count_ones(bishop_attacks(d4, occ)) == 10
+    @test count_ones(queen_attacks(d4, occ)) == 19
 end
