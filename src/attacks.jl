@@ -32,4 +32,27 @@ const ATK_W = [ray_from(n, shift_w) for n in 0:63]
 const ATK_SE = [ray_from(n, shift_se) for n in 0:63]
 const ATK_SW = [ray_from(n, shift_sw) for n in 0:63]
 
+const sentinalPos = specific_sq(Square(63))
+const sentinalNeg = specific_sq(Square(0))
+
     #Active Functions
+#Positive ray attack selection and remove post-blocker squares
+    function getPosRayAtk(occ, ATK_X, sq::Square)
+        #look up pre-calculated empty board ray
+        attack = ATK_X[sq.index + 1]
+        #keep only the bits in both the fully occupied board and the attack board
+        blocker = occ & attack
+        #add a fake blocker on H8, then search to find the earliest blocker the ray hits
+        n = trailing_zeros(blocker | sentinalPos)
+    #take the ray going in the same direction, starting one past the blocker, and compare to the attack
+    #bits in both are removed, leaving the final trimmed attack ray
+    return xor(attack, ATK_X[n + 1])
+end
+
+#Negative ray attack selection and remove post-blocker squares
+    function getNegRayAtk(occ, ATK_X, sq::Square)
+        attack = ATK_X[sq.index + 1]
+        blocker = occ & attack
+        n = 63 - leading_zeros(blocker | sentinalNeg)
+    return xor(attack, ATK_X[n + 1])
+end
