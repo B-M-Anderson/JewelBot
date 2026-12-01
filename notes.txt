@@ -1,6 +1,7 @@
 Resources and notes for returning to
 
 ##notes
+commit comment notes: "remove PieceColor enum with wmove Bool in Position, new struct with game state data, pos_from_FEN function, zobrist key from seed & Hash computation, move in UInt16(from,to,flag/code), added slider test assertiopns, removed unused test file, add random dep., next: post-t-FEN, pprinter, make-move"
 
 #bitwise operations
     a & b : on where both are on
@@ -23,6 +24,7 @@ Resources and notes for returning to
         ok i actually ended up being super lazy and just writing verbose comprehensions in eavh variable declaration
 
     #sliders
+        holy moly that suckedm table indexing starting at square number plus one, computed when package loads
 
 #main
     - all performance critical code in functions

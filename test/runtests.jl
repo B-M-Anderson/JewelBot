@@ -82,4 +82,10 @@ end
         bishop_bad += bishop_attacks(sq, occ) != dumb_bishop_attack(occ, sq)
         queen_bad += queen_attacks(sq, occ) != dumb_queen_attack(occ, sq)
     end
+    
+    @test rook_bad == 0
+    @test bishop_bad == 0
+    @test queen_bad == 0
 end
+
+
