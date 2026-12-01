@@ -12,6 +12,7 @@ struct Position
     hash::UInt64
 end
 
+const PIECE_CHARS = "PNBRQKpnbrqk"
 const tempFEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 
 #writing this was way worse than i thought for some reason. still need to get a little more comfortable coding ig
@@ -63,7 +64,7 @@ function pos_from_FEN(FENin)
         elseif isdigit(c) 
             file += parse(Int, c)
         else
-            piece = findfirst(c, "PNBRQKpnbrqk")
+            piece = findfirst(c, PIECE_CHARS)
             sq = sqffr(file, rank)
             mailbox[sq.index + 1] = piece
             boards[(piece - 1) % 6 + 1] |= specific_sq(sq)
@@ -92,7 +93,7 @@ function pos_to_FEN(pos::Position)
                    empty = 0
                 end
 
-                FENout *= string("PNBRQKpnbrqk"[piece])
+                FENout *= string(PIECE_CHARS[piece])
             end
         end
 
@@ -137,12 +138,13 @@ function pos_to_FEN(pos::Position)
 return FENout
 end
 
-#=
-function pprint()
-    while
-        while 
-            print
-        end       
+
+function pprint(pos::Position)
+    for rank in 7:-1:0
+        for file in 0:7
+            piece = pos.mailbox[sqffr(file, rank).index + 1]
+            print(piece == 0 ? '.' : PIECE_CHARS[piece], " ")
+        end
+        println()
     end
 end
-=#

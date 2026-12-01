@@ -41,3 +41,6 @@ function build_move(from::Square, to::Square, code)
     return movex
 end
 
+move_from(m::Move) = Square(m.data & 0x003f)
+move_to(m::Move) = Square((m.data >> 6) & 0x003f)
+move_code(m::Move) = m.data >> 12
